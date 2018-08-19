@@ -28,6 +28,12 @@ function allprog()
     for app in /usr/share/applications/*.desktop ~/.local/share/applications/*.desktop; \
     do app="${app##/*/}"; echo "${app::-8}"; done "
 }
+
+#sudo apt-get autoclean
+##security update
+# sudo apt-get install unattended-upgrades
+# sudo dpkg-reconfigure  unattended-upgrades
+
 ```
 ncdump data.nc > dump
 egrep -n -A1 '=|:|;' dump  >struct
