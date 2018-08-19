@@ -1,4 +1,32 @@
 ```bash
+shopt -s checkwinsize
+export PS1="\[\033[1;34m\]\u@\h:\w$\[\033[0m\] "
+
+#Print ssh
+lpstat -a
+lp -d <printername> <doc>
+
+
+function loadSimmodules()
+{
+        redhat=$(lsb_release -d | grep "Red Hat")
+        if [ ! -z "$redhat" ]; then
+          export PATH=/usr/share/lmod/lmod/libexec:$PATH
+          unset MODULEPATH
+          module use /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
+          module load gcc/7.3.0-bt47fwr
+          module load mpich/3.2.1-niuhmad
+          module use /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core/
+          module use /opt/scorec/modules
+          module load simmetrix/simModeler/6.0-180403
+          module load simmetrix-simmodsuite/12.0-180713-6dupwm4
+        fi
+}
+
+
+
+
+
 PATH=${PATH:+$PATH}/new/path
 autossh -o ExitOnForwardFailure=yes ssh gopan@...
 
@@ -35,6 +63,4 @@ function allprog()
 # sudo dpkg-reconfigure  unattended-upgrades
 
 ```
-ncdump data.nc > dump
-egrep -n -A1 '=|:|;' dump  >struct
 
